@@ -1,0 +1,1276 @@
+#15/07 Homework 1 
+a = 10.8             # Referance b assigns to object 10.8 (float) 
+print(a)             # 10.8         # prints value of a
+print(type(a))       # <class 'float'>  # type is float
+print(id(a))         # e.g., 400000  # memory location of a (id will vary)
+
+b = 25.               # Referance b assigns to object 25.0 (float)
+print(b)              # 25.0    # Python automatically adds .0
+print(type(b))        # <class 'float'>  # type is float
+
+c = .689              # Reference c assigns to Object 0.689 (float) to c
+print(c)              # 0.689       # prints value
+
+d = 3.4E2             # Referance d assigns to object 3.4 × 10^2 (340.0) 
+print(d)              # 340.0       
+print(type(d))        # <class 'float'>  # type is float
+
+e = 9.62e-2           # reference e assigns to object  9.62 × 10^-2 (0.0962) 
+print(e)              # 0.0962      # prints value
+
+print(9.8.2)          # SyntaxError  # invalid syntax: two dots not allowed
+#15/07 Homework 2
+a = 6j                # assigns complex number (0 + 6j) to a
+print(a)              # 6j          # prints value
+print(type(a))        # <class 'complex'>  # type is complex
+print(a.real)         # 0.0         # real part of a
+print(a.imag)         # 6.0         # imaginary part of a
+print(5 + j6)         # NameError   # j6 is invalid syntax
+print(3 + 4i)         # SyntaxError # Python uses j not i
+print(4+j)            # NameError   # j is not defined
+print(4 + 1j)         # (4+1j)      # valid complex number
+print(4 + 0j)         # (4+0j)      # complex number with 0 imaginary
+#15/07 Homework 3
+a = 3 + 4j            # assigns complex number (3+4j) to a
+print(a)              # (3+4j)      # prints complex number
+print(type(a))        # <class 'complex'>  # type is complex
+print(id(a))          # e.g., 4000  # memory location (id varies)
+print(a.real)         # 3.0         # real part
+print(a.imag)         # 4.0         # imaginary part
+print(type(a.real))   # <class 'float'>  # real part is float
+print(type(a.imag))   # <class 'float'>  # imaginary part is float
+#15/07: Homework 4
+a = 0O6247            # assigns octal 6247 (decimal 3255) to a
+print(a)              # 3255        # prints decimal equivalent
+print(type(a))        # <class 'int'>  # type is int
+print(id(a))          # e.g., 4000  # memory location
+b = 0o6247            # same as above (lowercase o)
+print(id(b))          # same as id(a) # integers with same value share id
+print(b)              # 3255        # prints decimal equivalent
+c = 3239              # assigns 3239 (decimal) to c
+print(c)              # 3239        # prints value
+print(id(c))          # different id than a/b
+print(0o9248)         # SyntaxError # invalid octal digit: 9 and 8 not allowed
+#15/07: Homework 5
+a = True              # assigns boolean True to a
+print(a)              # True        # prints True
+print(type(a))        # <class 'bool'>  # type is bool
+print(id(a))          # e.g., 4000  # memory location (id varies)
+b = False             # assigns boolean False to b
+print(b)              # False       # prints False
+print(type(b))        # <class 'bool'>  # type is bool
+print(True + True)    # 2           # True is 1, so 1+1=2
+print(True + False)   # 1           # 1+0=1
+print(False + True)   # 1           # 0+1=1
+print(False + False)  # 0           # 0+0=0
+print(True + True + True)  # 3      # 1+1+1=3
+print(25 + 10.8 + True)    # 36.8   # True is 1, so 25+10.8+1=36.8
+print(True > False)        # True   # 1 > 0
+print(True)                # True   # prints True
+print(False)               # False  # prints False
+print(true)                # NameError  # 'true' is not defined (Python is case-sensitive)
+print(false)               # NameError  # 'false' is not defined
+
+17/07: Homework 6
+a = "Rama Rao"        # assigns "Rama Rao" to a
+print(a)              # Rama Rao        # prints string
+print(type(a))        # <class 'str'>   # type is string
+print(id(a))          # e.g., 140500213205104  # memory address (id varies)
+
+b = 'Hyd'             # assigns 'Hyd' to b
+print(b)              # Hyd             # prints string
+
+
+c = '''Hyd is green city.
+Hyd is hitec city.
+Hyd is beautiful city.'''  # multi-line string
+print(c)              
+# Hyd is green city.
+# Hyd is hitec city.
+# Hyd is beautiful city.
+# multi-line string is printed as-is
+
+a = 'Hyd'             # 'H'->0, 'y'->1, 'd'->2
+# How to print 'H' of object 'a'?
+print(a[0])           # H              # index 0 = first character
+# How to print 'y' of object 'a'?
+print(a[1])           # y              # index 1 = second character
+# How to print 'd' of object 'a'?
+print(a[2])           # d              # index 2 = third character
+
+print(a[3])           # IndexError     # string index out of range (max index is 2)
+# How to print 'd' of object 'a'?
+print(a[-1])          # d              # negative index: -1 = last char
+# How to print 'y' of object 'a'?
+print(a[-2])          # y              # negative index: -2 = second last
+# How to print 'H' of object 'a'?
+print(a[-3])          # H              # negative index: -3 = first char
+
+print(a[-4])          # IndexError     # index out of range
+print(a[0] == a[-3])  # True            # a[0] == 'H', a[-3] == 'H'
+
+a[2] = 'c'            # TypeError      # strings are immutable in Python
+
+print(25[0])          # TypeError      # int object is not subscriptable
+print('25'[0])        # 2              # indexing works on string, gives first char
+print(True[1])        # TypeError      # bool object is not subscriptable
+print('True'[1])      # r              # indexing string gives second char
+
+a = 'Hyd'
+print(a * 3)          # HydHydHyd      # string repeated 3 times
+print(a * 2)          # HydHyd         # repeated twice
+print(a * 1)          # Hyd            # repeated once
+print(a * 0)          # ''             # repeated zero times = empty string
+print(a * -1)         # ''             # negative repeats give empty string
+
+print(25 * 3)         # 75             # 25×3 = 75 (number multiplication)
+print('25' * 3)       # 252525         # string '25' repeated 3 times
+print('25' * 4.0)     # TypeError      # float repeat count not allowed
+print(3 * 'Hyd')      # HydHydHyd      # same as 'Hyd'*3
+print('25' * True)    # 25             # True = 1, so repeated once
+
+a = 'Hyd'
+print(a, id(a))       # Hyd 140500213206576   # prints string and its memory id
+a = a * 3             # creates a new string object 'HydHydHyd'
+print(a, id(a))       # HydHydHyd 140500213207024  # id changes (new object)
+
+a = """"Hyd"""        # syntax error in code (too many quotes)
+# Corrected:
+a = """Hyd"""         # assigns 'Hyd' to a
+print(a)              # Hyd            # prints string
+print(len(a))         # 3              # length of 'Hyd'
+print(a[0])           # H              # first char of string
+
+print("""Hyd"""")     # SyntaxError    # invalid syntax
+
+b = """""Hyd"""       # syntax error in code (too many quotes)
+# Corrected:
+b = """Hyd"""         # assigns 'Hyd' to b
+print(b)              # Hyd            # prints string
+print(len(b))         # 3              # length of 'Hyd'
+
+a = 'Sankar Dayal Sarma'
+
+print(a[7:12])        # Dayal          # substring from index 7 to 11
+print(a[7:])          # Dayal Sarma    # from index 7 to end
+print(a[:6])          # Sankar         # from start to index 5
+print(a[:])           # Sankar Dayal Sarma # whole string
+print(a[::])          # Sankar Dayal Sarma # whole string
+print(a[1:10:2])      # aka a          # slice from 1 to 9, step 2
+print(a[0::2])        # SnkrDylSrm     # every second char starting at index 0
+print(a[1::2])        # a a aa aa      # every second char starting at index 1
+print(a[-5:-1])       # Sarm           # substring from index -5 to -2
+print(a[::-1])        # amraS lay aD raknaS # reverse string
+print(a[-1:-5:-1])    # amra           # reverse substring from -1 to -4
+print(a[::-2])        # arSlyDrka      # reverse string, step -2
+print(a[3:-3])        # kar Dayal Sar  # from index 3 to -4
+print(a[2:-5])        # nkar Dayal Sa  # from index 2 to -6
+print(a[-1:-5])       # ''             # empty (no slice because step defaults to +1)
+print(a[3:3])         # ''             # empty (start and stop same)
+
+
+22/07: Homework 7
+a = {
+    print('Hyd'),   # Hyd
+    print('Sec'),   # Sec
+    print('Cyb')    # Cyb
+}
+print(type(a))      # <class 'set'>  # { ... } creates a set
+print(a)            # {None}         # print() returns None, so set has None
+print(len(a))       # 1              # Only one element (None) in set
+
+ _ = 25
+print(_)            # 25             # Value of _
+print(type(_))      # <class 'int'>  # _ is an int
+a, _, c = 10, 20, 30
+print(a)            # 10             # a = 10
+print(_)            # 20             # _ now updated to 20
+print(c)            # 30             # c = 30
+for _ in range(5):
+    print(_, 'Hello')  # 0 Hello ... 4 Hello # _ used as loop variable
+ a = 25
+print(id(a))        # 140733838292472 (example) # Unique id for 25
+a = 35
+print(id(a))        # 140733838292792 (example) # New id as int is immutable
+[22-07-2025 07:18 AM] Sanketh: a = 25.7
+print(id(a))        # 2328924434768 (example) # Unique id
+print(a)            # 25.7           # Value of a
+a = 35.6
+print(id(a))        # 2328924435056 (example) # New id for new float
+print(a)            # 35.6           # Updated value
+b = True
+print(id(b))        # 140733838287688 (example) # id for True
+b = False
+print(id(b))        # 140733838287704 (example) # id for False
+c = None
+print(id(c))        # 140733838285600 (example) # id for None
+c = None
+print(id(c))        # 140733838285600 (same)   # id unchanged
+ a = 'Hyd'
+print(id(a))        # 2328924408432 (example)  # id of string
+a[1] = 'e'          #  Error: 'str' object does not support item assignment
+a = 'Sec'
+print(id(a))        # Won't execute if error above
+b = (10, 20, 15, 18)
+print(id(b))        # 2328924408144 (example) # id of tuple
+b[2] = 19           #  Error: 'tuple' object does not support item assignment
+b = (30, 40, 35, 32)
+print(id(b))        # Won't execute if error above
+c = range(5)
+print(id(c))        # 2328924408576 (example) # id of range
+c[3] = 10           #  Error: 'range' object does not support item assignment
+c = range(5)
+print(id(c))        # Won't execute if error above
+a = 25
+b = 25
+print(a is b)       # True            # Same int object (interned)
+c = 'Hyd'
+d = 'Hyd'
+print(c is d)       # True            # Same string object (interned)
+e = False
+f = False
+print(e is f)       # True            # Same bool object
+g = range(10)
+h = range(10)
+print(g is h)       # False           # Different range objects
+a = [10, 20, 15, 18]
+b = [10, 20, 15, 18]
+print(a is b)       # False           # Different list objects
+c = {10: 20, 30: 40}
+d = {10: 20, 30: 40}
+print(c is d)       # False           # Different dict objects
+e = (10, 20, 15, 18)
+f = (10, 20, 15, 18)
+print(e is f)       # True            # Same tuple object (immutable)
+g = {10, 20, 15, 18}
+h = {10, 20, 15, 18}
+print(g is h)       # False           # Different set objects
+print(10 + 20)                        # 30              # Integer addition
+print(10.8 + 20.6)                    # 31.4            # Float addition
+print(3 + 4j + 5 + 6j)                # (8+10j)         # Complex addition
+print(True + False)                   # 1               # True=1, False=0
+print('Hyder' + 'abad')               # Hyderabad       # String concatenation
+print('Sankar' + 'Dayal' + 'Sarma')   # SankarDayalSarma# String concatenation
+print('10' + '20')                    # 1020            # String concatenation
+print([10, 20, 30] + [1, 2, 3])       # [10, 20, 30, 1, 2, 3] # List concatenation
+print((25, 10.8, 'Hyd') + (3+4j, True, None)) # (25, 10.8, 'Hyd', (3+4j), True, None) # Tuple concatenation
+print({10, 20} + {30, 40})            #  Error         # '+' not supported for sets
+print({10: 'Hyd'} + {20: 'Sec'})      #  Error         # '+' not supported for dicts
+print(range(4) + range(5))            #  Error         # '+' not supported for range
+print(10 + '20')                      #  Error         # Cannot add int and str
+print([10, 20, 30] + 5)               #  Error         # Cannot add list and int
+print([10, 20, 30] + (40, 50, 60))    #  Error         # Cannot add list and tuple
+# Assignment operators demo program (Home work)
+a = 25               # 25
+print(a)             # 25
+b = a                # 25
+print(b)             # 25
+print(a is b)        # True
+x = 4                # 4
+y = 5                # 5
+z = x + y * 6        # 4 + 5*6 = 4 + 30 = 34
+print(z)             # 34
+# 25 = a             # SyntaxError: cannot assign to literal
+# a + b = x + y      # SyntaxError: cannot assign to expression
+
+# Find outputs (Home work)
+a = b = c = 25
+print(id(a))         # Same id for all since all refer to same int object
+print(id(b))         # Same as id(a)
+print(id(c))         # Same as id(a)
+print(a, b, c)       # 25 25 25
+
+# Multiple Assignment (Home work)
+x, y, z = 25, 10.8, 'Hyd'
+print(x)             # 25
+print(y)             # 10.8
+print(z)             # Hyd
+
+# Find outputs (Home work)
+a, b, c = 3, 4, 5
+a *= b + c           # a = a * (b + c) = 3 * (4 + 5) = 3 * 9 = 27
+print(a)             # 27
+
+# Find outputs (Home work)
+a = 20
+a %= 3 + 2 * 4       # a %= (3 + 8) => a %= 11 => a = 20 % 11 = 9
+print(a)             # 9
+
+# Find outputs (Home work)
+a = 3
+a **= 4              # a = a ** 4 = 3 ** 4 = 81
+print(a)             # 81
+
+# Identity operators demo program
+a = 25
+b = 25
+print(a is b)        # True
+print(a is not b)    # False
+print(a == b)        # True
+
+# Find outputs (Home work)
+a = 25
+b = 25.0
+print(a is b)        # False (different types: int and float)
+print(a is not b)    # True
+print(a == b)        # True (values are equal)
+
+# Find outputs (Home work)
+a = 'Hyd'
+b = 'Hyd'
+print(a is b)        # True (string interning)
+print(a is not b)    # False
+print(a == b)        # True
+print()
+x = [1, 2, 3, 4]
+y = [1, 2, 3, 4]
+print(x is y)        # False (different objects)
+print(x is not y)    # True
+print(x == y)        # True (values are equal)
+print()
+m = (1, 2, 3, 4)
+n = (1, 2, 3, 4)
+print(m is n)        # True (tuple interning)
+print(m is not n)    # False
+print(m == n)        # True
+print(x == m)        # False (list != tuple)
+
+# Membership operators demo program (Home work)
+list = [10, 20, 15, 12, 18]
+print(15 in list)        # True
+print(19 in list)        # False
+print(14 not in list)    # True
+print(15 not in list)    # False
+s = 'Hyd is green city'
+print('is' in s)         # True
+print('was' in s)        # False
+print('g' in s)          # True
+print('z' in s)          # False
+print(' ' in s)          # True
+print('gre' in s)        # True
+print('yd i' in s)       # True
+print('' in s)           # True
+print('' not in s)       # False
+
+# Find outputs (Home work)
+x = [1, 2, 3, 4]
+y = [1, 2, 4, 3]
+print(x == y)            # False (order matters in lists)
+a = (4, 1, 3, 2)
+b = (4, 2, 3, 1)
+print(a == b)            # False (order matters in tuples)
+p = {1, 2, 3, 4}
+q = {4, 1, 3, 2}
+print(p == q)            # True (order doesn't matter in sets)
+m = range(5)
+n = range(5)
+print(m == n)            # True (same ranges)
+
+# Find outputs (Home work)
+a = [10, 20, 30]
+b = (10, 20, 30)
+print(a is b)            # False (list and tuple are different objects)
+print(a == b)            # False (list != tuple)
+
+[23-07-2025 10:39 PM] Sanketh: # ++ and -- operators demo program
+a = 25
+print(++a)        # +(+a) = +25 => 25
+# print(a++)      # Error: Python does not support ++ or -- operators (SyntaxError)
+# print(a++1)     # Error: invalid syntax
+print(--a)        # -(-a) = +25 => 25
+# print(a--)      # Error: Python does not support ++ or -- operators (SyntaxError)
+# print(a--1)     # Error: invalid syntax
+print(-a)         # -a = -25
+print(+-a)        # +(-a) = -25
+print(-+a)        # -(+a) = -25
+
+# Semicolon demo program
+print('One');                 # One
+print('Two');                 # Two
+print('Three');               # Three
+print('Hyd'); print('Sec'); print('Cyb')  
+# Hyd
+# Sec
+# Cyb
+
+# floor() and ceil() functions demo program
+import math
+print(math.floor(10.8))        # 10
+print(math.ceil(10.8))         # 11
+print(math.floor(25.0))        # 25
+print(math.ceil(25.0))         # 25
+print(math.floor(-3.5))        # -4
+print(math.ceil(-3.5))         # -3
+print(math.floor(-9.0))        # -9
+print(math.ceil(-9.0))         # -9
+print(math.floor(25.1))        # 25
+print(math.ceil(25.1))         # 26
+# print(floor(3.5))            # Error: floor is not defined without math.
+# print(ceil(3.5))             # Error: ceil is not defined without math.
+
+'''
+1. What does floor(x) do? ---> Returns nearest previous integer of 'x'
+2. What does ceil(x) do?  ---> Returns nearest next integer of 'x'
+'''
+
+# gcd() function demo program
+import math
+print(math.gcd(12, 15))        # 3
+print(math.gcd(12, 18))        # 6
+print(math.gcd(4, 7))          # 1
+print(math.gcd(7, 7))          # 7
+print(math.gcd(-18, -27))      # 9
+print(math.gcd(-4, 6))         # 2
+print(math.gcd(0, 7))          # 7
+print(math.gcd(3, 0))          # 3
+print(math.gcd(0, 0))          # 0
+# print(gcd(5, 15))            # Error: gcd is not defined without math.
+
+# abs() function demo program
+from builtins import abs
+print(abs(-35.8))              # 35.8
+print(abs(-27))                # 27
+print(abs(29.5))               # 29.5
+print(abs(32))                 # 32
+import builtins
+print(builtins.abs(-25))       # 25
+
+# max() and min() functions demo program
+from builtins import max, min
+print(max(10.8, 20.6))                        # 20.6
+print(min(10.8, 20.6, 5.9, 12.3))              # 5.9
+print(max(25, 10.8))                           # 25
+import builtins
+print(builtins.max(10, 20, 30))                # 30
+print(builtins.min(10, 20, 15, 5, 12))         # 5
+
+# pow() function demo program
+from builtins import pow
+print(pow(10, -2))                             # 0.01
+print(pow(4, pow(3, 2)))                        # 4^9 = 262144
+import builtins
+print(builtins.pow(2, 3))                       # 8
+print(builtins.pow(-2, -3))                     # -0.125
+
+# Find outputs
+import keyword
+print(keyword.kwlist)                          # List of Python keywords
+print(len(keyword.kwlist))                      # Number of keywords (e.g., 36 in Python 3.10+)
+print(type(keyword.kwlist))                     # <class 'list'>
+[26-07-2025 10:06 PM] Sanketh: Sanketh 
+# eval() function demo program
+print(eval('25'))                             # 25 (int)
+print(eval('10.8'))                           # 10.8 (float)
+print(eval('False'))                          # False (bool)
+print(eval('3+4j'))                           # (3+4j) (complex number)
+# print(eval('Hyd'))                          # Error: NameError ('Hyd' is undefined)
+print(eval("    'Hyd'   "))                   # 'Hyd' (str)
+print(eval('3 + 4 * 5'))                      # 23 (4*5=20 + 3)
+print(eval('[10 , 20 , 15 , 18]'))            # [10, 20, 15, 18] (list)
+print(eval('{10,20,15,18,20,12,18}'))         # {10, 12, 15, 18, 20} (set, no duplicates)
+print(eval('(10 , 20 , 30)'))                 # (10, 20, 30) (tuple)
+print(eval("{10 : 'Hyd' , 10 : 'Sec'}"))      # {10: 'Sec'} (duplicate key, latest kept)
+# print(eval(4 + 5))                          # Error: eval expects a string
+
+# Tricky program
+print(eval("    'hyd'   "))                   # 'hyd'
+hyd = 'Sec'
+print(eval('hyd'))                            # 'Sec'
+sec = '25'
+print(eval('sec'))                            # '25'
+print(eval(sec))                              # 25 (converted string to int)
+cyb = 10.8
+print(eval('cyb'))                            # 10.8
+print(eval(str(cyb)))                         # 10.8 (converted to string, then eval'd)
+
+# Tricky program
+print(eval('print("Hyd")'))                   # Hyd \n None (print returns None)
+
+# Find outputs
+print(bool('False'))                          # True (non-empty string)
+print(eval('False'))                          # False (boolean)
+print(bool(''))                               # False (empty string is False)
+print(eval('  ""  '))                          # '' (empty string)
+# print(eval(''))                             # Error: unexpected EOF (empty input)
+print(eval('  " "   '))                        # ' ' (string with one space)
+# print(eval(' '))                            # Error: invalid syntax (just a space)
+
+# Advantage of eval(input())
+# x = eval(input('Enter any input: '))        # Depends on input: e.g., [1,2] gives list
+# print(type(x))                              
+# print(x)
+
+# Better approach to read string input
+a = input('Enter any string: ')               # e.g., input: Hyd
+print(len(a))                                 # 3
+print(a)                                      # Hyd
+# b = eval(input('Enter any string: '))       # e.g., input: 'Hyd' => b = 'Hyd'
+# print(len(b))                               # 3
+# print(b)                                    # Hyd
+
+# sep argument demo program
+a, b, c = 25, 10.8, 'Hyd'
+print(a, b, c, sep=',')                       # 25,10.8,Hyd
+print(a, b, c, sep='\t')                      # 25<TAB>10.8<TAB>Hyd
+print(a, b, c, sep='---')                     # 25---10.8---Hyd
+print(a, b, c, sep='\n')                      # prints each on a new line
+print(a, b, c)                                # 25 10.8 Hyd
+# print(a, b, c, separator=':')               # Error: invalid keyword argument 'separator'
+
+# Find outputs
+print(a, b, c, end='---')                     # 25 10.8 Hyd--- (no newline)
+print(a, b, c, sep=',,,')                     # 25,,,10.8,,,Hyd
+print(a, b, c, sep=':::', end='\t\t\t')       # 25:::10.8:::Hyd<tab><tab><tab>
+print(a, b, c)                                # 25 10.8 Hyd
+
+# Find outputs
+print('Hyd')                                  # Hyd
+print()                                       # blank line
+print('Sec')                                  # Sec
+print()                                       # blank line
+print('Cyb')                                  # Cyb
+
+# Find outputs
+l = [10, 20, 30, 40]
+t = (10, 20, 30, 40)
+s = {10, 20, 30, 40}
+print(l, t, s)                                # [10, 20, 30, 40] (10, 20, 30, 40) {40, 10, 20, 30}
+
+# Find outputs
+a = 25
+b = '%f' % a
+print(b)                                      # 25.000000
+print(type(b))                                # <class 'str'>
+x = 10.8
+y = '%d' % x
+print(y)                                      # 10 (float to int)
+print(type(y))                                # <class 'str'>
+m = [10, 20, 15, 18]
+n = '%s' % m
+print(n)                                      # [10, 20, 15, 18]
+print(type(n))                                # <class 'str'>
+
+# Find Outputs
+a = 10.9274
+print('%8.2f' % a)                            # '   10.93'
+print('%9.1f' % a)                            # '     10.9'
+print('%10.3f' % a)                           # '    10.927'
+print('%.2f' % a)                             # '10.93'
+print('%.6f' % a)                             # '10.927400'
+print('%f' % a)                               # '10.927400'
+
+# Find outputs
+a = 'Hyd'
+print('%7s' % a)                              # '   Hyd'
+print('%-7s' % a)                             # 'Hyd   '
+print('%2s' % a)                              # 'Hyd' (width too small, ignored)
+print('%s' % a)                               # 'Hyd'
+print('%s', a)                                # ('%s', 'Hyd')  (tuple)
+# print('%s' a)                               # SyntaxError
+# print('%s', %a)                             # SyntaxError
+print(a)                                      # Hyd
+
+# Find outputs
+a = [10, 20, 30, 40]
+print('%s' % a)                               # [10, 20, 30, 40]
+print('%s', a)                                # ('%s', [10, 20, 30, 40])
+# print('%s' a)                               # SyntaxError
+# print('%s', %a)                             # SyntaxError
+# print('%l' % a)                             # ValueError: unknown format code 'l'
+print(a)                                      # [10, 20, 30, 40]
+
+# Find outputs
+a = 25
+b = 10.9274
+c = 'Hyd'
+print('%d    %f    %s' % (a, b, c))           # 25    10.927400    Hyd
+print('%i    %g    %s' % (a, b, c))           # 25    10.9274    Hyd
+print('%s    %s    %s' % (a, b, c))           # 25    10.9274    Hyd
+print('%d    %g    %s', a, b, c)              # ('%d    %g    %s', 25, 10.9274, 'Hyd')
+# print('%d    %g      %s'   a, b, c)         # SyntaxError (missing %)
+# print('%d    %g    %s' ,  %(a , b , c))     # SyntaxError
+# print('%d    %g    %s' % a % b % c)         # TypeError
+print('%d' % a, '%f' % b, '%s' % c)           # 25 10.927400 Hyd
+[27-07-2025 09:50 PM] Sanketh: Sanketh 
+
+x = 25
+print(F'{x}')              # 25
+print(F'{{x}}')            # {x}
+print(F'{{{x}}}')          # {25}
+print(F'{{{{x}}}}')        # {{x}}
+print(F'{{{{{x}}}}}')      # {{{25}}}
+print(F'{{{{{{x}}}}}}')    # {{{{x}}}}
+print(F'{{{{{{{x}}}}}}}')  # {{{{{25}}}}}
+print(F'{{{{{{{{x}}}}}}}}')# {{{{{{x}}}}}}
+[27-07-2025 09:50 PM] Sanketh: Sanketh 
+
+
+Program 1: Arithmetic operations and math functions on two numbers
+
+import math import math x = int(input("Enter 1st integer number: ")) y = int(input("Enter 2nd integer number: "))
+
+print(f"{x} + {y} = {x + y}") print(f"{x} - {y} = {x - y}") print(f"{x} * {y} = {x * y}") print(f"{x} / {y} = {x / y}") print(f"{x} % {y} = {x % y}") print(f"max({x} , {y}) = {max(x, y)}") print(f"min({x} , {y}) = {min(x, y)}") print(f"{x} ^ {y} = {x ** y}") print(f"sqrt({x}) = {math.sqrt(x)}") print(f"gcd({x} , {y}) = {math.gcd(x, y)}") print(f"fact({x}) = {math.factorial(x)}")
+
+Program 2: Swap values without 3rd object
+
+x = input("Enter 1st input: ") y = input("Enter 2nd input: ") print(f"Before swap: x='{x}' y='{y}'") x, y = y, x print(f"After swap: x='{x}' y='{y}'")
+
+Program 3: Largest of 3 inputs using nested ternary operator
+
+a = eval(input("Enter 1st input: ")) b = eval(input("Enter 2nd input: ")) c = eval(input("Enter 3rd input: ")) max_val = a if a > b and a > c else (b if b > c else c) print("Largest Input:", max_val)
+
+Program 4: Compare two inputs
+
+x = eval(input("Enter 1st input: ")) y = eval(input("Enter 2nd input: ")) print("Result:", ">" if x > y else ("<" if x < y else "="))
+
+Program 5: Sign check
+
+n = int(input("Enter any number: ")) print("Result:", 1 if n > 0 else (-1 if n < 0 else 0))
+
+Program 6: Even or Odd
+
+num = int(input("Enter any +ve integer: ")) print("Even number" if num % 2 == 0 else "Odd number")
+
+Program 7: Area and Perimeter of Rectangle
+
+length = float(input("Enter length: ")) breadth = float(input("Enter breadth: ")) area = length * breadth perimeter = 2 * (length + breadth) print(f"Area = {area}, Perimeter = {perimeter}")
+
+Program 8: Volume of Sphere
+
+r = float(input("Enter radius: ")) volume = (4/3) * math.pi * r ** 3 print(f"Volume of sphere = {volume}")
+
+Program 9: Simple and Compound Interest
+
+p = float(input("Enter principle: ")) t = float(input("Enter time: ")) r = float(input("Enter rate of interest: ")) si = (p * t * r) / 100 ci = p * ((1 + r/100) ** t) - p print(f"Simple Interest = {si}, Compound Interest = {ci}")
+
+Program 10: Swap using 3rd variable
+
+x = int(input("Enter x: ")) y = int(input("Enter y: ")) temp = x x = y y = temp print(f"After swap: x = {x}, y = {y}")
+
+Program 11: Swap without 3rd variable (add-sub)
+
+x = int(input("Enter x: ")) y = int(input("Enter y: ")) x = x + y y = x - y x = x - y print(f"After swap: x = {x}, y = {y}")
+
+Program 12: Swap without 3rd variable (mul-div)
+
+x = int(input("Enter x: ")) y = int(input("Enter y: ")) x = x * y y = x // y x = x // y print(f"After swap: x = {x}, y = {y}")
+[28-07-2025 11:09 PM] Sanketh: Sanketh 
+
+
+Reverse a string using slicing
+
+text = input("Enter a string: ") reversed_text = text[::-1] print(f"Reversed string: {reversed_text}")
+
+Program to perform operations on complex numbers
+
+a = complex(3, 4) b = complex(5, 6) print(f"Sum : {a + b}") print(f"Difference : {a - b}") print(f"Product: {a * b}") print(f"Division : {a / b}")
+
+Identify syntax errors in the following blocks:
+
+Error: 'else' cannot be used without a corresponding 'if'
+
+else:
+
+print('else suite')
+
+print('Outside')
+
+Error: Missing colon after 'if' statement
+
+if 9 > 5
+
+print('Hello')
+
+print('Bye')
+
+Error: Missing colon after 'else'
+
+if 9 > 12:
+
+print('Hyd')
+
+else
+
+print('Sec')
+
+Error: Improper indentation
+
+if (10, 20, 15):
+
+print('Hyd')
+
+else:
+
+print('Sec')
+
+Error: 'else' must align with 'if' block
+
+if ():
+
+print('Hyd')
+
+else:
+
+print('Sec')
+
+print('Bye')
+
+Error: Python does not use braces {} for code blocks
+
+if {}:
+
+{
+
+print('One')
+
+print('Two')
+
+print('Three')
+
+}
+
+else:
+
+{
+
+print('Four')
+
+print('Five')
+
+print('Six')
+
+}
+
+print('Bye')
+
+Error: Improper syntax and nesting for multiple if-else
+
+if ():
+
+print('One')
+
+print('Two')
+
+print('Three')
+
+else:
+
+if []:
+
+print('Four')
+
+print('Five')
+
+print('Six')
+
+else:
+
+if {}:
+
+print('Seven')
+
+print('Eight')
+
+print('Nine')
+
+else:
+
+print('Hyd')
+
+print('Sec')
+
+print('Cyb')
+
+print('Bye')
+
+Program to check even or odd number
+
+num = int(input("Enter a number: ")) if num % 2 == 0: print("Even") else: print("Odd")
+
+Find output:
+
+if (): print('Hyd') print('Sec') print('Cyb') else: print('One') print('Two') print('Three') print('Bye')
+
+Find output:
+
+if {10: 20, 30: 40}: print('Hyd') print('Sec') print('Cyb') print('Bye')
+
+Find output:
+
+if {}: print('Hyd') print('Sec') print('Cyb') print('Bye')
+
+Program to print month name using if and elif
+
+month = input("Enter month number (1 - 12): ") if not month.isdigit(): print("Input should be an integer") else: month = int(month) if month == 1: print("January") elif month == 2: print("February") elif month == 3: print("March") elif month == 4: print("April") elif month == 5: print("May") elif month == 6: print("June") elif month == 7: print("July") elif month == 8: print("August") elif month == 9: print("September") elif month == 10: print("October") elif month == 11: print("November") elif month == 12: print("December") else: print("Input should be between 1 and 12")
+
+Program to print digit in words (using only if and else)
+
+digit = int(input("Enter a digit (0-9): ")) if digit == 0: print("Zero") else: if digit == 1: print("One") else: if digit == 2: print("Two") else: if digit == 3: print("Three") else: if digit == 4: print("Four") else: if digit == 5: print("Five") else: if digit == 6: print("Six") else: if digit == 7: print("Seven") else: if digit == 8: print("Eight") else: if digit == 9: print("Nine") else: print("Invalid")
+[29-07-2025 10:53 PM] Sanketh: Sanketh 
+
+
+# 1. Check Leap Year
+year = int(input("Enter year: "))
+if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+    print("Leap Year")
+else:
+    print("Not a Leap Year")
+
+# 2. Largest of Three Numbers
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+c = float(input("Enter third number: "))
+if a > b and a > c:
+    print("Largest number:", a)
+elif b > c:
+    print("Largest number:", b)
+else:
+    print("Largest number:", c)
+
+# 3. Celsius ↔ Fahrenheit Converter
+choice = int(input("Enter 1 for Celsius to Fahrenheit, 2 for Fahrenheit to Celsius: "))
+if choice == 1:
+    c = float(input("Enter Celsius temperature: "))
+    print("Fahrenheit Equivalent:", 1.8 * c + 32)
+elif choice == 2:
+    f = float(input("Enter Fahrenheit temperature: "))
+    print("Celsius Equivalent:", round((f - 32) / 1.8, 2))
+else:
+    print("Invalid input")
+
+# 4. Point in Quadrant
+x = int(input("Enter x-coordinate: "))
+y = int(input("Enter y-coordinate: "))
+if x > 0 and y > 0:
+    print("1st Quadrant")
+elif x < 0 and y > 0:
+    print("2nd Quadrant")
+elif x < 0 and y < 0:
+    print("3rd Quadrant")
+elif x > 0 and y < 0:
+    print("4th Quadrant")
+elif x == 0 and y != 0:
+    print("Y-axis")
+elif y == 0 and x != 0:
+    print("X-axis")
+else:
+    print("Origin")
+
+# 5. Largest, Smallest, Middle of Three Numbers
+a = float(input("Enter first input: "))
+b = float(input("Enter second input: "))
+c = float(input("Enter third input: "))
+maxi = a
+if b > maxi:
+    maxi = b
+if c > maxi:
+    maxi = c
+mini = a
+if b < mini:
+    mini = b
+if c < mini:
+    mini = c
+mid = a + b + c - maxi - mini
+print("Largest number:", maxi)
+print("Smallest number:", mini)
+print("Middle number:", mid)
+
+# 6. Triangle Type and Area/Perimeter
+import math
+a = float(input("Enter side a: "))
+b = float(input("Enter side b: "))
+c = float(input("Enter side c: "))
+if a + b > c and b + c > a and c + a > b:
+    print("Valid Triangle")
+    if a == b == c:
+        area = (math.sqrt(3) / 4) * a ** 2
+        print("Equilateral Triangle - Area:", round(area, 2))
+    elif a == b or b == c or c == a:
+        perimeter = a + b + c
+        print("Isosceles Triangle - Perimeter:", perimeter)
+    else:
+        s = (a + b + c) / 2
+        area = math.sqrt(s * (s - a) * (s - b) * (s - c))
+        perimeter = a + b + c
+        print("Scalene Triangle - Area:", round(area, 2), "Perimeter:", perimeter)
+else:
+    print("Not a Triangle")
+
+# 7. Quadratic Equation Roots
+a = float(input("Enter a (a ≠ 0): "))
+b = float(input("Enter b: "))
+c = float(input("Enter c: "))
+d = b**2 - 4*a*c
+if d > 0:
+    r1 = (-b + math.sqrt(d)) / (2*a)
+    r2 = (-b - math.sqrt(d)) / (2*a)
+    print("Real and Distinct Roots:", r1, "and", r2)
+elif d == 0:
+    r = -b / (2*a)
+    print("Real and Equal Roots:", r)
+else:
+    real = -b / (2*a)
+    imag = math.sqrt(-d) / (2*a)
+    print("Complex Roots:", complex(real, imag), "and", complex(real, -imag))
+
+# 8. Point and Circle
+x = float(input("Enter x: "))
+y = float(input("Enter y: "))
+r = float(input("Enter radius: "))
+dist = math.sqrt(x*2 + y*2)
+if dist < r:
+    print("Inside the circle")
+elif dist == r:
+    print("On the circle")
+else:
+    print("Outside the circle")
+
+# 9. Electricity Bill with match-case
+units = int(input("Enter units: "))
+match units // 100:
+    case 0:
+        cost = units * 3.0
+    case 1:
+        cost = 100 * 3.0 + (units - 100) * 3.5
+    case 2 | 3:
+        cost = 100 * 3.0 + 100 * 3.5 + (units - 200) * 4.0
+    case 4 | 5 | 6:
+        cost = 100 * 3.0 + 100 * 3.5 + 200 * 4.0 + (units - 400) * 4.5
+    case _:
+        cost = 100 * 3.0 + 100 * 3.5 + 200 * 4.0 + 300 * 4.5 + (units - 700) * 5.0
+print("Bill amount:", cost)
+
+# 10. Fibonacci Series up to x
+x = int(input("Enter value of x: "))
+a, b = 0, 1
+print("Fibonacci Series:")
+while a <= x:
+    print(a, end=' ')
+    a, b = b, a + b
+print()
+
+# 11. Infinite and False while loops
+# Uncomment each to test one at a time:
+# while True:
+#     print("Hello")
+#     print("Bye")
+
+# while False:
+#     print("Hello")
+#     print("Bye")
+
+# 12. Print elements from list with for loop
+lst = [10, 20, 15, 18]
+for x in lst:
+    print(x)
+
+for ch in 'Hyd':
+    print(ch)
+
+for i in range(5):
+    print(i)
+
+# 13. Dictionary Looping
+d = {10: 20, 30: 40, 50: 60}
+for x in d.keys():
+    print(x)
+for x in d.values():
+    print(x)
+for x in d.items():
+    print(x)
+for x in d:
+    print(x)
+
+# 14. Dictionary unpacking and errors
+a = {10: 20, 30: 40, 50: 60}
+for x, y in a.items():
+    print(x, y, sep='...')
+
+# 15. Errors in for loops
+# for x in 123:  # Error: 'int' is not iterable
+#     print(x)
+
+for x in (): print(x)
+for x in []: print(x)
+for x in {}: print(x)
+for x in set(): print(x)
+for x in '': print(x)
+for x in range(10, 10): print(x)
+# for x in range(): print(x)  # Error: missing arguments
+for x in (25,): print(x)
+
+# 16. Nested Loop
+for i in range(1, 4):
+    for j in range(1, 5):
+        print(i, j)
+print("Bye")
+
+# 17. Print index and elements
+a = [25, 10.8, 'Hyd', True]
+print('Indexed based for loop')
+for i in range(len(a)):
+    print(i, a[i])
+print('For each loop')
+for x in enumerate(a):
+    print(x)
+
+# 18. Reverse list printing
+print("Reverse with indexed loop:")
+for i in range(len(a)-1, -1, -1):
+    print(a[i])
+print("Reverse with for-each and reversed():")
+for x in reversed(a):
+    print(x)
+
+# 19. Add two lists into third
+a = [10, 20, 15, 18]
+b = [30, 40, 35, 12, 100, 200, 300]
+c = []
+for i in range(min(len(a), len(b))):
+    c.append(a[i] + b[i])
+print("3rd list:", c)
+
+# 20. List index 2 to 4 without slicing
+a = [25, 10.8, 'Hyd', True, 3 + 4j, None, 'Sec']
+print("Indexed loop (index 2 to 4):")
+for i in range(2, 5):
+    print(a[i])
+
+print("For each loop (index 2 to 4):")
+for i, val in enumerate(a):
+    if 2 <= i <= 4:
+        print(val)
+
+# 21. Tricky List Increment
+a = [10, 20, 15, 18]
+for i in range(len(a)):
+    a[i] += 1
+print("a:", a)
+
+b = [10, 20, 15, 18]
+for x in b:
+    x += 1
+print("b:", b)  # N
+[30-07-2025 11:21 PM] Sanketh: Sanketh
+
+# Full Pyramid Program
+
+# Input: number of lines
+lines = int(input("How many lines? : "))
+
+# Loop through each line
+for i in range(lines):
+    spaces = lines - i - 1
+    stars = 2 * i + 1
+    print(' ' * spaces + '*' * stars)
+[04-08-2025 10:19 PM] Sanketh: Find outputs - continue
+for i in range(1, 8):
+    print(i)
+    if i % 3 == 0:
+        continue
+    else:
+        print('Sec')
+    print('Hello')
+print('Outside loop')
+
+# 2. Identify Error - continue outside loop
+# Error: 'continue' outside loop and empty if condition
+# if ():
+#     print('Hyd')
+#     continue
+#     print('Sec')
+# Output: SyntaxError
+
+# 3. Find outputs - break
+for i in range(1, 8):
+    print(i)
+    if i % 3 == 0:
+        break
+    else:
+        print('Sec')
+    print('Hello')
+print('Outside loop')
+
+# 4. Identify Error - break outside loop
+# Error: 'break' outside loop and tuple in if
+# if (10, 20, 30):
+#     print('Hyd')
+#     break
+#     print('Sec')
+# Output: SyntaxError
+
+# 5. Find outputs - pass
+for i in range(1, 8):
+    print(i)
+    if i % 3 == 0:
+        pass
+        print('Hyd')
+    else:
+        print('Sec')
+    print('Hello')
+print('Outside loop')
+
+# 6. Find outputs - exit()
+for i in range(1, 8):
+    print(i)
+    if i % 3 == 0:
+        exit()
+    else:
+        print('Sec')
+    print('Hello')
+print('Outside loop')
+
+# 7. Find outputs - continue with else suite
+for i in range(1, 8):
+    print(i)
+    if i % 3 == 0:
+        continue
+    else:
+        print('Sec')
+    print('Hello')
+else:
+    print('else suite')
+print('Outside loop')
+
+# 8. Find outputs - break with else suite
+for i in range(1, 8):
+    print(i)
+    if i % 3 == 0:
+        break
+    else:
+        print('Sec')
+    print('Hello')
+else:
+    print('else suite')
+print('Outside loop')
+
+# 9. Find outputs - i == 8 never true
+for i in range(1, 8):
+    print(i)
+    if i == 8:
+        break
+    else:
+        print('Sec')
+    print('Hello')
+else:
+    print('else suite')
+print('Outside loop')
+
+# 10. Search element in list without using 'in'
+lst = [10, 20, 15, 12, 18]
+x = int(input("Enter element to search: "))
+found = False
+for i in range(len(lst)):
+    if lst[i] == x:
+        print("Found at index:", i)
+        found = True
+        break
+if not found:
+    print("Not found")
+
+# 11. Search for all occurrences and count
+lst = [10, 20, 15, 12, 18, 15, 19, 14, 15, 14]
+x = int(input("Enter element to search: "))
+count = 0
+for i in range(len(lst)):
+    if lst[i] == x:
+        print(f"{x} is found at index {i}")
+        count += 1
+print(f"{x} is found {count} times")
+
+# 12. Walrus operator demo
+print(a := 25)
+# print(a = 25) # SyntaxError
+print(a)
+print(a := 6 + 7)
+print(a)
+print((a := 6) + 7)
+print(a)
+# print((a = 6) + 7) # SyntaxError
+
+# 13. Walrus operator in if and error
+a = 0
+if a == 0:
+    print('Hyd')
+else:
+    print('Sec')
+if (b := 0):
+    print('Hyd')
+else:
+    print('Sec :', b)
+# if (c = 0): # SyntaxError
+#     print('Hyd')
+# else:
+#     print('Sec')
+
+# 14. Average inputs until Ctrl+Z
+total = 0
+count = 0
+try:
+    while True:
+        val = input("Enter input (Ctrl+Z to stop): ")
+        total += eval(val)
+        count += 1
+except EOFError:
+    pass
+print("Average:", total / count)
+
+# 15. del operator demo
+a = 25
+print(a)
+del a
+# print(a) # NameError
+
+# 16. Multiple delete and errors
+a = b = c = 25
+print(a, b, c)
+del a
+print(b, c)
+# print(a) # NameError
+del b
+print(c)
+# print(b) # NameError
+del c
+# print(c) # NameError
+
+# 17. Multiple del
+a, b, c = 25, 10.8, 'Hyd'
+print(a, b, c)
+del a, b, c
+# print(a) # NameError
+# print(b) # NameError
+# print(c) # NameError
+
+# 18. Delete list index and list
+a = [10, 20, 15, 18]
+print(a)
+del a[2]
+print(a)
+del a
+# print(a) # NameError
+# print(a[0]) # NameError
+
+# 19. Delete tuple index and tuple
+a = (10, 20, 15, 18)
+print(a)
+print(a[0])
+# del a[2] # TypeError
+del a
+# print(a) # NameError
+# print(a[0]) # NameError
+[06-08-2025 11:05 PM] Sanketh: Sanketh 
+
+
+try:
+    sum = ctr = 0
+    while True:
+        if (x := eval(input('Enter input (ctrl + z to stop) : ')) is not None):
+            sum += x
+            ctr += 1
+except EOFError:
+    try:
+        print(f'Average : {sum / ctr}')
+    except ZeroDivisionError:
+        print('Enter at least one input')
+except (NameError, TypeError):
+    print('Input cannot be string')
